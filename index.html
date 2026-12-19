@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-font="serif" data-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Lịch Sử (40 Câu)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Quiz Bar -->
+    <header class="quiz-header">
+      <div class="quiz-header-row">
+        <div class="header-left">
+          <button
+            id="btn-question-picker"
+            type="button"
+            class="question-counter-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-label="Mở danh sách câu hỏi"
+          >
+            <span class="counter-top">
+              <span id="header-q-label">Câu 1/40</span>
+              <svg class="caret-icon" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M2.4 4.2h7.2L6 8.6 2.4 4.2z"/>
+              </svg>
+            </span>
+          </button>
+
+          <div class="header-sub-row">
+            <button
+              id="btn-done-trigger"
+              type="button"
+              class="counter-sub"
+              aria-label="Mở danh sách câu hỏi"
+            >
+              <span id="header-done-label">Đã làm 0/40</span>
+            </button>
+
+            <button
+              id="btn-live-pill"
+              type="button"
+              class="live-badge is-connecting"
+              title="Xem người đang truy cập trực tiếp"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label="Người đang truy cập trực tiếp"
+            >
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="live-count" class="live-count">1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button
+            id="btn-status-pill"
+            type="button"
+            class="status-pill"
+            title="Chỉnh thời gian làm bài (45p / 60p)"
+            aria-label="Thời gian làm bài còn lại"
+          >
+            <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 1.5"></path>
+              <path d="M9.5 2h5"></path>
+              <path d="M12 2v3"></path>
+            </svg>
+            <span id="status-pill-text">45:00</span>
+          </button>
+
+          <button
+            id="btn-info"
+            type="button"
+            class="circle-btn"
+            title="Cài đặt & Tùy chọn đề thi"
+            aria-label="Cài đặt và tùy chọn đề thi"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <line x1="12" y1="11" x2="12" y2="16.5"></line>
+              <circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </button>
+
+          <button
+            id="btn-flag"
+            type="button"
+            class="circle-btn"
+            title="Đánh dấu câu hỏi để xem lại"
+            aria-label="Đánh dấu câu hỏi"
+            aria-pressed="false"
+          >
+            <svg class="flag-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 21V4"></path>
+              <path class="flag-cloth" d="M5 4h11.5a1 1 0 0 1 .8 1.6L15 9l2.3 3.4a1 1 0 0 1-.8 1.6H5"></path>
+            </svg>
+          </button>
+
+          <div class="aa-wrap">
+            <button
+              id="btn-typography"
+              type="button"
+              class="circle-btn circle-btn-aa"
+              title="Cỡ chữ & Giao diện"
+              aria-label="Cỡ chữ và giao diện"
+              aria-expanded="false"
+            >
+              Aa
+            </button>
+
+            <!-- Floating Typography & Theme Popover -->
+            <div id="aa-popover" class="aa-popover hidden" role="dialog" aria-label="Tùy chỉnh hiển thị">
+              <div class="pop-group">
+                <span class="pop-label">Cỡ chữ</span>
+                <div class="segmented" role="group" aria-label="Chọn cỡ chữ">
+                  <button type="button" class="seg-btn" data-size-opt="sm">Nhỏ</button>
+                  <button type="button" class="seg-btn active" data-size-opt="md">Vừa</button>
+                  <button type="button" class="seg-btn" data-size-opt="lg">Lớn</button>
+                </div>
+              </div>
+              <div class="pop-group">
+                <span class="pop-label">Kiểu chữ câu hỏi</span>
+                <div class="segmented" role="group" aria-label="Chọn kiểu chữ">
+                  <button type="button" class="seg-btn active" data-font-opt="serif">Có chân</button>
+                  <button type="button" class="seg-btn" data-font-opt="sans">Không chân</button>
+                </div>
+              </div>
+              <div class="pop-group">
+                <span class="pop-label">Giao diện</span>
+                <div class="segmented" role="group" aria-label="Chọn giao diện sáng tối">
+                  <button type="button" class="seg-btn active" data-theme-opt="light">Sáng</button>
+                  <button type="button" class="seg-btn" data-theme-opt="dark">Tối</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teal Progress Track -->
+      <div class="header-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-progress-bar">
+        <div id="progress-fill" class="header-progress-fill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- Main Question Viewport -->
+    <main class="quiz-main" id="quiz-main">
+      <div id="question-stage" class="question-stage">
+        <article class="question-block" id="question-block">
+          <h1 id="question-text" class="question-text"></h1>
+
+          <div id="instruction-strip" class="instruction-strip">
+            <span id="instruction-badge" class="type-badge">Trắc nghiệm</span>
+            <span id="instruction-copy" class="instruction-copy">
+              Chạm vào <strong class="highlight-red">một đáp án đúng nhất</strong> trong 4 đáp án.
+            </span>
+          </div>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-label="Các phương án trả lời"></div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="bottom-bar">
+      <div class="bottom-bar-inner">
+        <button id="btn-prev" type="button" class="nav-btn nav-btn-prev" disabled>
+          <span class="chevron" aria-hidden="true">‹</span>
+          <span>Trước</span>
+        </button>
+
+        <button id="btn-grade" type="button" class="nav-btn nav-btn-primary">
+          <span id="btn-grade-text">Chấm điểm</span>
+        </button>
+
+        <button id="btn-retry" type="button" class="nav-btn nav-btn-outline">
+          <svg class="retry-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Làm lại</span>
+        </button>
+
+        <button id="btn-next" type="button" class="nav-btn nav-btn-next">
+          <span>Sau</span>
+          <span class="chevron" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Clickable Live Visitor Join Alert -->
+  <button id="live-alert" type="button" class="live-alert" aria-live="polite">
+    <span class="live-alert-dot" aria-hidden="true"></span>
+    <span id="live-alert-text" class="live-alert-text"></span>
+    <span class="live-alert-cta">Xem ›</span>
+  </button>
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Sheet 1: Question Picker (Câu 1/40 ▾) -->
+  <section id="sheet-picker" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="picker-title" class="sheet-title">Danh sách câu hỏi</h2>
+        <p id="picker-subtitle" class="sheet-subtitle">Đã làm 0/40 câu</p>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="picker-filters" id="picker-filters">
+      <button type="button" class="filter-chip active" data-filter="all">Tất cả</button>
+      <button type="button" class="filter-chip" data-filter="unanswered">Chưa làm</button>
+      <button type="button" class="filter-chip" data-filter="flagged">Đánh dấu</button>
+      <button type="button" class="filter-chip hidden" data-filter="wrong" id="filter-chip-wrong">Câu sai</button>
+    </div>
+
+    <div id="picker-grid" class="picker-grid"></div>
+
+    <div class="picker-legend">
+      <span class="legend-item"><i class="dot dot-current"></i>Đang xem</span>
+      <span class="legend-item"><i class="dot dot-done"></i>Đã chọn</span>
+      <span class="legend-item"><i class="dot dot-flag"></i>Đánh dấu</span>
+      <span class="legend-item legend-graded hidden"><i class="dot dot-right"></i>Đúng</span>
+      <span class="legend-item legend-graded hidden"><i class="dot dot-wrong"></i>Sai</span>
+    </div>
+  </section>
+
+  <!-- Sheet 2: Info & Quiz Settings ((i)) -->
+  <section id="sheet-settings" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="settings-title" class="sheet-title">Tùy chọn đề thi</h2>
+        <p class="sheet-subtitle">Trắc nghiệm Lịch Sử (40 câu)</p>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="settings-list">
+      <div class="setting-card">
+        <div class="setting-card-head">
+          <div class="setting-info">
+            <span class="setting-name">Thời gian làm bài</span>
+            <span class="setting-desc">Mặc định 45 phút, tự động nộp khi hết giờ (tối đa 60 phút)</span>
+          </div>
+          <span id="duration-badge" class="duration-badge">45 phút</span>
+        </div>
+        <div class="duration-controls">
+          <div class="duration-presets" id="duration-presets" role="group" aria-label="Chọn thời gian làm bài">
+            <button type="button" class="dur-btn" data-duration="30">30 phút</button>
+            <button type="button" class="dur-btn active" data-duration="45">45 phút</button>
+            <button type="button" class="dur-btn" data-duration="60">60 phút</button>
+          </div>
+          <div class="duration-stepper" aria-label="Điều chỉnh chi tiết số phút">
+            <button type="button" id="btn-dur-minus" class="step-btn" aria-label="Giảm 5 phút">−5p</button>
+            <button type="button" id="btn-dur-plus" class="step-btn" aria-label="Tăng 5 phút">+5p</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Chấm ngay khi chọn đáp án</span>
+          <span class="setting-desc">Hiện đúng/sai tức thì thay vì đợi bấm Chấm điểm</span>
+        </div>
+        <input type="checkbox" id="chk-instant-mode" class="toggle-input" />
+        <span class="toggle-track" aria-hidden="true"></span>
+      </label>
+
+      <label class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Xáo trộn đáp án A, B, C, D</span>
+          <span class="setting-desc">Áp dụng khi làm lại hoặc xáo đề</span>
+        </div>
+        <input type="checkbox" id="chk-shuffle-options" class="toggle-input" />
+        <span class="toggle-track" aria-hidden="true"></span>
+      </label>
+
+      <label class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Tự chuyển câu tiếp theo</span>
+          <span class="setting-desc">Tự sang câu sau khi chạm chọn đáp án</span>
+        </div>
+        <input type="checkbox" id="chk-auto-next" class="toggle-input" />
+        <span class="toggle-track" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <div class="settings-quick-actions">
+      <button id="btn-settings-shuffle" type="button" class="sheet-action-btn primary">
+        Xáo trộn đề &amp; làm mới
+      </button>
+    </div>
+
+    <div class="shortcuts-note">
+      <span>Phím tắt:</span>
+      <kbd>←</kbd><kbd>→</kbd> chuyển câu &middot;
+      <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án &middot;
+      <kbd>F</kbd> đánh dấu
+    </div>
+  </section>
+
+  <!-- Sheet 3: Retry Options (↻ Làm lại) -->
+  <section id="sheet-retry" class="sheet sheet-compact hidden" role="dialog" aria-modal="true" aria-labelledby="retry-title">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="retry-title" class="sheet-title">Làm lại bài thi</h2>
+        <p id="retry-subtitle" class="sheet-subtitle">Chọn cách làm lại bài trắc nghiệm</p>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="action-stack">
+      <button id="btn-retry-wrong-only" type="button" class="sheet-action-btn danger hidden">
+        <span>Làm lại các câu sai (<span id="retry-wrong-count">0</span> câu)</span>
+      </button>
+      <button id="btn-retry-shuffle" type="button" class="sheet-action-btn primary">
+        Xáo trộn câu hỏi &amp; làm lại
+      </button>
+      <button id="btn-retry-ordered" type="button" class="sheet-action-btn secondary">
+        Làm lại từ câu 1 (giữ thứ tự)
+      </button>
+    </div>
+  </section>
+
+  <!-- Sheet 4: Confirm Grade (when unanswered remain) -->
+  <section id="sheet-confirm-grade" class="sheet sheet-compact hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-grade-title">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="confirm-grade-title" class="sheet-title">Xác nhận chấm điểm</h2>
+        <p id="confirm-grade-desc" class="sheet-subtitle"></p>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="confirm-row">
+      <button type="button" class="sheet-action-btn secondary" data-close-modal>Làm tiếp</button>
+      <button id="btn-confirm-grade-now" type="button" class="sheet-action-btn primary">Chấm điểm ngay</button>
+    </div>
+  </section>
+
+  <!-- Sheet 5: Score Result Modal -->
+  <section id="sheet-result" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="result-title" class="sheet-title">Kết quả bài làm</h2>
+        <p id="result-message" class="sheet-subtitle">Hoàn thành bài kiểm tra</p>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="result-hero">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 120 120" width="126" height="126" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+          <circle id="score-ring-arc" class="ring-fg" cx="60" cy="60" r="50"></circle>
+        </svg>
+        <div class="score-ring-center">
+          <span id="result-score-num" class="score-big">0.0</span>
+          <span class="score-unit">điểm / 10</span>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-box stat-right">
+          <span class="stat-num" id="res-correct">0</span>
+          <span class="stat-label">Đúng</span>
+        </div>
+        <div class="stat-box stat-wrong">
+          <span class="stat-num" id="res-wrong">0</span>
+          <span class="stat-label">Sai</span>
+        </div>
+        <div class="stat-box stat-skip">
+          <span class="stat-num" id="res-skip">0</span>
+          <span class="stat-label">Bỏ trống</span>
+        </div>
+        <div class="stat-box stat-time">
+          <span class="stat-num" id="res-time">00:00</span>
+          <span class="stat-label">Thời gian</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-stack">
+      <button id="btn-result-review" type="button" class="sheet-action-btn primary">
+        Xem lại bài làm
+      </button>
+      <button id="btn-result-retry-wrong" type="button" class="sheet-action-btn danger hidden">
+        <span>Làm lại các câu sai (<span id="result-wrong-count">0</span> câu)</span>
+      </button>
+      <button id="btn-result-shuffle" type="button" class="sheet-action-btn secondary">
+        Xáo đề &amp; làm mới
+      </button>
+    </div>
+  </section>
+
+  <!-- Sheet 6: Live Visitors Panel (Real-time Presence) -->
+  <section id="sheet-live" class="sheet sheet-live hidden" role="dialog" aria-modal="true" aria-labelledby="live-sheet-title">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <div class="live-title-row">
+          <h2 id="live-sheet-title" class="sheet-title">Đang truy cập trực tiếp</h2>
+          <span id="live-conn-chip" class="live-conn-chip is-connecting">
+            <i class="live-conn-dot"></i>
+            <span id="live-conn-text">Đang kết nối...</span>
+          </span>
+        </div>
+        <p id="live-sheet-subtitle" class="sheet-subtitle">Cập nhật tự động theo thời gian thực</p>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="live-body">
+      <div class="live-metrics">
+        <div class="live-metric-card is-highlight">
+          <span class="live-metric-num" id="live-metric-online">1</span>
+          <span class="live-metric-label">Đang online</span>
+        </div>
+        <div class="live-metric-card">
+          <span class="live-metric-num" id="live-metric-peak">1</span>
+          <span class="live-metric-label">Cao nhất</span>
+        </div>
+        <div class="live-metric-card">
+          <span class="live-metric-num" id="live-metric-joins">0</span>
+          <span class="live-metric-label">Người mới vào</span>
+        </div>
+      </div>
+
+      <div class="live-section">
+        <div class="live-section-head">
+          <span>Danh sách đang mở trang</span>
+          <span id="live-roster-count" class="live-section-count">1 người</span>
+        </div>
+        <div id="live-roster" class="live-roster"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="live-presence.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
